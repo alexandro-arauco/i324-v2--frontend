@@ -9,27 +9,28 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
+import Link from "next/link";
 
 // Menu items.
 const items = [
   {
     title: "Devocionales",
-    url: "#",
+    url: "/",
     icon: BookPlus,
   },
   {
     title: "Lideres",
-    url: "#",
+    url: "/leaders",
     icon: Users,
   },
   {
     title: "Ministerios",
-    url: "#",
+    url: "/ministries",
     icon: Church,
   },
   {
     title: "Eventos",
-    url: "#",
+    url: "/events",
     icon: Calendar,
   },
 ];
@@ -37,17 +38,17 @@ const items = [
 const AppSidebar = () => {
   return (
     <Sidebar collapsible="icon">
-      <SidebarContent >
+      <SidebarContent>
         <SidebarGroup>
           <SidebarGroupContent>
             <SidebarMenu>
               {items.map((item) => (
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton asChild isActive={false}>
-                    <a href={item.url}>
+                    <Link href={item.url}>
                       <item.icon />
                       <span>{item.title}</span>
-                    </a>
+                    </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}

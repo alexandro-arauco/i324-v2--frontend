@@ -1,3 +1,5 @@
+import LeaderList from "@/components/leaders/LeaderList";
+import { Button } from "@/components/ui/button";
 import {
   Table,
   TableBody,
@@ -56,36 +58,13 @@ const invoices = [
 const LeadersPage = () => {
   return (
     <>
-      <div className="px-5 text-3xl font-bold">Líderes</div>
-      <div className="px-5 py-2 w-full">
-        <div className="p-4 rounded-md shadow-md">
-          <Table>
-            <TableCaption>A list of your recent invoices.</TableCaption>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="w-[100px]">Invoice</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Method</TableHead>
-                <TableHead className="text-right">Amount</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {invoices.map((invoice) => (
-                <TableRow key={invoice.invoice}>
-                  <TableCell className="font-medium">
-                    {invoice.invoice}
-                  </TableCell>
-                  <TableCell>{invoice.paymentStatus}</TableCell>
-                  <TableCell>{invoice.paymentMethod}</TableCell>
-                  <TableCell className="text-right">
-                    {invoice.totalAmount}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </div>
+      <div className="flex flex-row px-5 py-2 justify-between items-center">
+        <div className="text-3xl font-bold">Líderes</div>
+        <Button className="bg-red-500 hover:bg-red-400 text-white font-bold">
+          Nuevo Lider
+        </Button>
       </div>
+      <LeaderList />
     </>
   );
 };
